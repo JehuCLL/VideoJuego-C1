@@ -12,13 +12,16 @@ bool GameController::readInput() {
     model_.input.left = IsKeyDown(KEY_A) || IsKeyDown(KEY_LEFT);
     model_.input.right = IsKeyDown(KEY_D) || IsKeyDown(KEY_RIGHT);
     model_.input.firePressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+    model_.input.pausePressed = IsKeyPressed(KEY_P) || IsKeyPressed(KEY_ESCAPE);
+    model_.input.restartPressed = IsKeyPressed(KEY_R) || IsKeyPressed(KEY_ENTER);
     model_.input.mouse = {mouse.x,mouse.y};
-    if (IsKeyPressed(KEY_R)) model_.reset();
+    if (model_.state == game::GameState::Playing && IsKeyPressed(KEY_R)) model_.reset();
     return action;
 }
 
 int GameController::run() {
     InitWindow(game::Width, game::Height, "Caso 1 - Exploracion y combate 2D");
+    SetExitKey(KEY_NULL);
     SetTargetFPS(60);
     HideCursor();
     view_.load();
