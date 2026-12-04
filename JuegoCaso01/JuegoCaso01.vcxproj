@@ -145,17 +145,27 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\Controller\GameController.cpp" />
-    <ClCompile Include="src\View\GameView.cpp" />
+    <ClCompile Include="src\Controlador\ControladorJuego.cpp" />
+    <ClCompile Include="src\Controlador\MedidorSesion.cpp" />
+    <ClCompile Include="src\Vista\VistaJuego.cpp" />
+    <ClCompile Include="src\Vista\RecursosGraficos.cpp" />
+    <ClCompile Include="src\Modelo\Sala.cpp" />
+    <ClCompile Include="src\Modelo\Partida.cpp" />
+    <ClCompile Include="src\Sonido\AudioJuego.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\Model\GameModel.hpp" />
-    <ClInclude Include="src\Controller\GameController.hpp" />
-    <ClInclude Include="src\View\GameView.hpp" />
+    <ClInclude Include="src\Modelo\Partida.hpp" />
+    <ClInclude Include="src\Modelo\Geometria.hpp" />
+    <ClInclude Include="src\Modelo\Entidades.hpp" />
+    <ClInclude Include="src\Modelo\Sala.hpp" />
+    <ClInclude Include="src\Vista\RecursosGraficos.hpp" />
+    <ClInclude Include="src\Sonido\AudioJuego.hpp" />
+    <ClInclude Include="src\Controlador\ControladorJuego.hpp" />
+    <ClInclude Include="src\Controlador\MedidorSesion.hpp" />
+    <ClInclude Include="src\Vista\VistaJuego.hpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
-    <None Include="Tests\GameLogicTests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <GameAsset Include="assets\explorador.png" />

@@ -1,6 +1,7 @@
-#include "Controller/GameController.hpp"
+#include "Controlador/ControladorJuego.hpp"
 
-int main() {
-    GameController app;
-    return app.run();
+int main()
+{
+    ControladorJuego app;
+    return app.ejecutar();
 }
