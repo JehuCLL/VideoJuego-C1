@@ -38,3 +38,9 @@ JuegoCaso01/
 ## Pruebas
 
 Para ejecutar las pruebas, abre una Developer Command Prompt de Visual Studio en esta carpeta y usa `cl /std:c++20 /EHsc /W4 /Fo:x64\Debug\GameLogicTests.obj /Fe:x64\Debug\GameLogicTests.exe Tests\GameLogicTests.cpp && x64\Debug\GameLogicTests.exe`. Las pruebas del modelo cubren movimiento, colisiones, disparos, daño, aparición de enemigos, puntuación y variantes sin abrir la ventana (RNF-15). La documentación técnica y de validación del proyecto se conserva por separado en la carpeta académica `VU2`.
+
+## Sprint 04: rendimiento, escalado y memoria
+
+Pulsa **F8** para alternar entre 800×600, 1280×720 y 1920×1080. El juego conserva un lienzo lógico de 800×600, centra la imagen con bandas cuando hace falta y transforma la posición del mouse al mismo espacio lógico. Así se mantienen las proporciones del escenario, el HUD y las colisiones.
+
+Al cerrar el juego se genera `sprint04_medicion.txt` junto al ejecutable. Incluye duración, promedio de FPS de los primeros cinco minutos, pausas mayores de 100 ms, fotograma más largo, pico de memoria del proceso y memoria al llegar a 30 minutos. Para evaluar RNF-01 juega al menos cinco minutos; para RNF-05, 30 minutos con varios cambios de sala. Una sesión más corta deja incompleta la aceptación de esos requisitos. La medición de memoria usa el *working set* de Windows.

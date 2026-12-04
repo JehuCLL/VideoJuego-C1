@@ -1,4 +1,5 @@
 #include "GameView.hpp"
+#include <algorithm>
 #include <string>
 
 namespace {
@@ -139,7 +140,7 @@ void drawHud(const game::Game& model, bool focused, float p95LatencyMs, unsigned
 
     int alive=0; for (const auto& e : model.enemies()) if (e.alive) ++alive;
     DrawText(TextFormat("ENEMIGOS ACTIVOS: %d",alive),32,43,13,{155,187,179,255});
-    DrawText("WASD/FLECHAS MOVER  |  CLIC DISPARAR  |  P PAUSA  |  R REINICIAR",32,575,12,{161,187,193,255});
+    DrawText("WASD MOVER | CLIC DISPARAR | P PAUSA | R REINICIAR | F8 RESOLUCION",32,575,12,{161,187,193,255});
     DrawText(samples ? TextFormat("P95 %.0fMS",p95LatencyMs) : "P95 --",695,575,12,{161,187,193,255});
 
     game::Vec2 mouse=model.input.mouse;
@@ -158,19 +159,38 @@ void drawHud(const game::Game& model, bool focused, float p95LatencyMs, unsigned
 }
 
 void GameView::load() {
+    canvas_=LoadRenderTexture(game::Width,game::Height);
+    if(canvas_.id) SetTextureFilter(canvas_.texture,TEXTURE_FILTER_POINT);
     const std::string assetRoot=std::string(GetApplicationDirectory())+"/assets/";
     explorer_=loadSprite((assetRoot+"explorador.png").c_str());
     slime_=loadSprite((assetRoot+"slime.png").c_str());
 }
 
 void GameView::unload() {
+    if(canvas_.id) UnloadRenderTexture(canvas_);
     if (explorer_.id) UnloadTexture(explorer_);
     if (slime_.id) UnloadTexture(slime_);
-    explorer_={}; slime_={};
+    explorer_={}; slime_={}; canvas_={};
+}
+
+Rectangle GameView::viewport() const {
+    const float scale=std::min(float(GetScreenWidth())/game::Width,float(GetScreenHeight())/game::Height);
+    const float width=game::Width*scale, height=game::Height*scale;
+    return {(GetScreenWidth()-width)/2,(GetScreenHeight()-height)/2,width,height};
+}
+
+game::Vec2 GameView::screenToWorld(Vector2 screen) const {
+    Rectangle vp=viewport();
+    return {(screen.x-vp.x)*game::Width/vp.width,(screen.y-vp.y)*game::Height/vp.height};
 }
 
 void GameView::draw(const game::Game& model, bool focused, float p95LatencyMs, unsigned samples) const {
+    BeginTextureMode(canvas_);
     drawRoom(model);
     drawActors(model,explorer_,slime_);
     drawHud(model,focused,p95LatencyMs,samples);
+    EndTextureMode();
+    ClearBackground(BLACK);
+    Rectangle vp=viewport();
+    DrawTexturePro(canvas_.texture,{0,0,float(game::Width),-float(game::Height)},vp,{0,0},0,WHITE);
 }
